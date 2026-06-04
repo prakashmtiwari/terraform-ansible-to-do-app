@@ -1,0 +1,15 @@
+---
+- hosts: web
+  become: yes
+
+  tasks:
+
+    - name: Start Flask backend
+      shell: nohup /home/ubuntu/to-do-app/backend/venv/bin/python3 /home/ubuntu/to-do-app/backend/app.py > backend.log 2>&1 &
+      args:
+        chdir: /home/ubuntu/to-do-app/backend
+
+    - name: Start Node frontend
+      shell: nohup node server.js > frontend.log 2>&1 &
+      args:
+        chdir: /home/ubuntu/to-do-app/frontend
